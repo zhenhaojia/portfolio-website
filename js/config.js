@@ -16,21 +16,26 @@ const APP_CONFIG = {
 let supabase;
 
 function initSupabase() {
+    // 如果已经初始化过，直接返回
     if (typeof supabase !== 'undefined' && supabase !== null) {
         return supabase;
     }
     
     // 检查 Supabase 库是否已加载
     if (typeof window.supabase === 'undefined') {
-        console.error('Supabase 库未加载，请检查网络连接');
-        return createMockSupabase();
+        console.error('Supabase 库未加载，使用模拟数据');
+        supabase = createMockSupabase();
+        window.supabase = supabase;
+        return supabase;
     }
     
     // 检查配置是否有效
     if (SUPABASE_CONFIG.url === 'YOUR_SUPABASE_URL' || 
         SUPABASE_CONFIG.anonKey === 'YOUR_SUPABASE_ANON_KEY') {
-        console.warn('请配置正确的 Supabase URL 和 Anonymous Key');
-        return createMockSupabase();
+        console.warn('请配置正确的 Supabase URL 和 Anonymous Key，使用模拟数据');
+        supabase = createMockSupabase();
+        window.supabase = supabase;
+        return supabase;
     }
     
     try {
@@ -38,15 +43,19 @@ function initSupabase() {
         console.log('URL:', SUPABASE_CONFIG.url);
         console.log('Key configured:', SUPABASE_CONFIG.anonKey ? 'Yes' : 'No');
         
-        supabase = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        supabase = client;
+        window.supabase = client;
         console.log('Supabase 客户端初始化成功');
         
         // 测试连接
         testSupabaseConnection();
         return supabase;
     } catch (error) {
-        console.error('Supabase 初始化失败:', error);
-        return createMockSupabase();
+        console.error('Supabase 初始化失败，使用模拟数据:', error);
+        supabase = createMockSupabase();
+        window.supabase = supabase;
+        return supabase;
     }
 }
 
@@ -331,8 +340,11 @@ const PageManager = {
 
 // 初始化应用
 document.addEventListener('DOMContentLoaded', () => {
-    // 初始化 Supabase
-    window.supabase = initSupabase();
+    // 初始化 Supabase 并确保赋值给全局变量
+    supabase = initSupabase();
+    window.supabase = supabase; // 同时赋值给 window.supabase
+    
+    console.log('全局 supabase 变量状态:', typeof supabase, supabase);
     
     // 初始化页面管理
     PageManager.init();
