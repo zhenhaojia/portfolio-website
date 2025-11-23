@@ -212,5 +212,16 @@
     <script src="js/app.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/messages.js"></script>
+    
+    <!-- 确保所有脚本正确加载 -->
+    <script>
+        // 检查关键依赖
+        if (typeof window.supabase === 'undefined') {
+            console.error('Supabase 库未加载，网站将使用模拟数据');
+        }
+        if (typeof supabase === 'undefined') {
+            console.error('Supabase 客户端未初始化');
+        }
+    </script>
 </body>
 </html>

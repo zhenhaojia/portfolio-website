@@ -1,8 +1,8 @@
 // Supabase 配置
 // 请替换为你的 Supabase 项目配置
 const SUPABASE_CONFIG = {
-    url: 'YOUR_SUPABASE_URL',  // 替换为你的 Supabase URL
-    anonKey: 'YOUR_SUPABASE_ANON_KEY'  // 替换为你的 Supabase Anonymous Key
+    url: 'https://esshflxehlcvfnfkxghc.supabase.co',  // 替换为你的 Supabase URL
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzc2hmbHhlaGxjdmZuZmt4Z2hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4NjM5NDgsImV4cCI6MjA3OTQzOTk0OH0.VOKjq6z0elSRXC1QxKhpV21v-wCMvcQHNGb1EgB3HDE'  // 替换为你的 Supabase Anonymous Key
 };
 
 // 应用配置
@@ -16,26 +16,54 @@ const APP_CONFIG = {
 let supabase;
 
 function initSupabase() {
-    if (typeof supabase !== 'undefined') {
+    if (typeof supabase !== 'undefined' && supabase !== null) {
         return supabase;
+    }
+    
+    // 检查 Supabase 库是否已加载
+    if (typeof window.supabase === 'undefined') {
+        console.error('Supabase 库未加载，请检查网络连接');
+        return createMockSupabase();
     }
     
     // 检查配置是否有效
     if (SUPABASE_CONFIG.url === 'YOUR_SUPABASE_URL' || 
         SUPABASE_CONFIG.anonKey === 'YOUR_SUPABASE_ANON_KEY') {
         console.warn('请配置正确的 Supabase URL 和 Anonymous Key');
-        // 创建一个模拟的 supabase 对象用于开发测试
         return createMockSupabase();
     }
     
     try {
+        console.log('正在初始化 Supabase 客户端...');
+        console.log('URL:', SUPABASE_CONFIG.url);
+        console.log('Key configured:', SUPABASE_CONFIG.anonKey ? 'Yes' : 'No');
+        
         supabase = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
         console.log('Supabase 客户端初始化成功');
+        
+        // 测试连接
+        testSupabaseConnection();
         return supabase;
     } catch (error) {
         console.error('Supabase 初始化失败:', error);
         return createMockSupabase();
     }
+}
+
+// 测试 Supabase 连接
+function testSupabaseConnection() {
+    if (!supabase) return;
+    
+    console.log('测试 Supabase 连接...');
+    supabase.from('categories').select('count').then(result => {
+        if (result.error) {
+            console.error('Supabase 连接测试失败:', result.error);
+        } else {
+            console.log('Supabase 连接测试成功');
+        }
+    }).catch(error => {
+        console.error('Supabase 连接测试异常:', error);
+    });
 }
 
 // 创建模拟 Supabase 对象用于开发测试
