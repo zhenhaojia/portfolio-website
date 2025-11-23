@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集展示平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>我的作品集</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active" data-page="home">首页</a></li>
+                    <li><a href="#projects" class="nav-link" data-page="projects">作品展示</a></li>
+                    <li><a href="#messages" class="nav-link" data-page="messages">留言板</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <div id="home" class="page active">
+                <section class="hero">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1>欢迎来到我的作品集</h1>
+                            <p class="hero-subtitle">展示创意、分享技术、记录成长</p>
+                            <div class="hero-buttons">
+                                <a href="#projects" class="btn btn-primary" data-page="projects">查看作品</a>
+                                <a href="#messages" class="btn btn-outline" data-page="messages">联系我</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="features">
+                    <div class="container">
+                        <h2>核心功能</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <i class="fas fa-laptop-code"></i>
+                                <h3>作品展示</h3>
+                                <p>展示我的各类项目作品，包括Web开发、移动应用等</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-comments"></i>
+                                <h3>互动交流</h3>
+                                <p>访客可以留言评论，与作者进行互动交流</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>持续更新</h3>
+                                <p>定期更新新项目，记录技术成长历程</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="featured-projects">
+                    <div class="container">
+                        <h2>精选作品</h2>
+                        <div id="featured-projects-grid" class="projects-grid">
+                            <!-- 动态加载精选作品 -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 作品展示页面 -->
+            <div id="projects" class="page">
+                <section class="projects-header">
+                    <div class="container">
+                        <h1>作品展示</h1>
+                        <p>浏览我的所有项目作品</p>
+                        
+                        <!-- 筛选器 -->
+                        <div class="projects-filters">
+                            <button class="filter-btn active" data-filter="all">全部</button>
+                            <div id="category-filters">
+                                <!-- 动态加载分类筛选器 -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="projects-content">
+                    <div class="container">
+                        <div id="projects-grid" class="projects-grid">
+                            <!-- 动态加载项目 -->
+                        </div>
+                        <div id="projects-loading" class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>加载中...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 留言板页面 -->
+            <div id="messages" class="page">
+                <section class="messages-header">
+                    <div class="container">
+                        <h1>留言板</h1>
+                        <p>欢迎留下您的想法和建议</p>
+                    </div>
+                </section>
+
+                <section class="messages-content">
+                    <div class="container">
+                        <div class="messages-layout">
+                            <!-- 留言表单 -->
+                            <div class="message-form-container">
+                                <h3>发表留言</h3>
+                                <form id="message-form" class="message-form">
+                                    <div class="form-group">
+                                        <label for="name">姓名 *</label>
+                                        <input type="text" id="name" name="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">邮箱 *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="website">网站</label>
+                                        <input type="url" id="website" name="website" placeholder="https://">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="project">相关项目（可选）</label>
+                                        <select id="project" name="project">
+                                            <option value="">无</option>
+                                            <!-- 动态加载项目选项 -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="content">留言内容 *</label>
+                                        <textarea id="content" name="content" rows="5" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-paper-plane"></i>
+                                        发送留言
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- 留言列表 -->
+                            <div class="messages-list-container">
+                                <h3>最新留言</h3>
+                                <div id="messages-list" class="messages-list">
+                                    <!-- 动态加载留言 -->
+                                </div>
+                                <div id="messages-loading" class="loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>加载中...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <p>&copy; 2024 个人作品集展示平台. 保留所有权利.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body">
+                <!-- 动态加载项目详情 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="notification-icon"></i>
+            <span class="notification-message"></span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/messages.js"></script>
+</body>
+</html>

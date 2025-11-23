@@ -1,0 +1,37 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "description": "个人作品集展示平台 - 使用 Supabase 和 Netlify 构建",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx netlify dev",
+    "dev": "npx netlify dev",
+    "build": "echo 'No build required for static site'",
+    "deploy": "npx netlify deploy --prod",
+    "serve": "python -m http.server 8000",
+    "lint": "npx eslint js/*.js",
+    "lint:fix": "npx eslint js/*.js --fix"
+  },
+  "keywords": [
+    "portfolio",
+    "supabase",
+    "netlify",
+    "website",
+    "static-site"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "netlify-cli": "^17.24.0"
+  },
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
