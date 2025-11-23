@@ -64,7 +64,11 @@ function testSupabaseConnection() {
     if (!supabase) return;
     
     console.log('测试 Supabase 连接...');
-    supabase.from('categories').select('count').then(result => {
+    
+    // 使用 window.supabase 确保能访问到全局变量
+    const supabaseClient = window.supabase || supabase;
+    
+    supabaseClient.from('categories').select('count').then(result => {
         if (result.error) {
             console.error('Supabase 连接测试失败:', result.error);
         } else {

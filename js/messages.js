@@ -14,7 +14,14 @@ async function loadMessages() {
         container.style.display = 'none';
         loadingElement.style.display = 'block';
         
-        const { data, error } = await supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        const { data, error } = await supabaseClient
             .from('messages')
             .select(`
                 *,
@@ -109,7 +116,14 @@ async function loadProjectOptions() {
     if (!select) return;
     
     try {
-        const { data, error } = await supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        const { data, error } = await supabaseClient
             .from('projects')
             .select('id, title')
             .eq('status', 'completed')
@@ -191,7 +205,14 @@ async function submitMessage(messageData, form) {
         // 在实际应用中，留言需要审核，这里设置为false
         messageData.is_approved = false;
         
-        const { data, error } = await supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        const { data, error } = await supabaseClient
             .from('messages')
             .insert([messageData])
             .select();

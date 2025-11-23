@@ -13,7 +13,14 @@ async function loadCategories() {
     try {
         AppState.isLoading = true;
         
-        const { data, error } = await supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        const { data, error } = await supabaseClient
             .from('categories')
             .select('*')
             .order('name');
@@ -82,7 +89,14 @@ async function loadProjects() {
         container.style.display = 'none';
         loadingElement.style.display = 'block';
         
-        let query = supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        let query = supabaseClient
             .from('projects')
             .select(`
                 *,
@@ -230,7 +244,14 @@ async function performSearch(searchTerm) {
         container.style.display = 'none';
         loadingElement.style.display = 'block';
         
-        let query = supabase
+        // 使用 window.supabase 确保能访问到全局变量
+        const supabaseClient = window.supabase || supabase;
+        
+        if (!supabaseClient) {
+            throw new Error('Supabase 客户端未初始化');
+        }
+        
+        let query = supabaseClient
             .from('projects')
             .select(`
                 *,
